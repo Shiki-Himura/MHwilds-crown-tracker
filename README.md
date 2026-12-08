@@ -3,6 +3,8 @@
 A Qt desktop tracker for small and large crowns in **Monster Hunter Wilds**. Crown
 progress is stored locally.
 
+![Monster Hunter Wilds Crown Tracker dashboard](docs/screenshots/tracker.png)
+
 ## Features
 
 - Mark crowns as **Needed** or **Owned** on each monster card. Gold indicators
