@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/installer">
+        <file>install-weaknessindicator.ps1</file>
+    </qresource>
+</RCC>

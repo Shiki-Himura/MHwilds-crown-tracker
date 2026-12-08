@@ -30,3 +30,10 @@ DISTFILES += \
 
 RESOURCES += \
     MHWildsIcons.qrc
+
+win32 {
+    QT += network
+    SOURCES += weaknessinstaller.cpp
+    HEADERS += weaknessinstaller.h
+    RESOURCES += weaknessinstaller.qrc
+}

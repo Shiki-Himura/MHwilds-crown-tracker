@@ -1,6 +1,9 @@
 #include "crownoverlaywidget.h"
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#ifdef Q_OS_WIN
+#include "weaknessinstaller.h"
+#endif
 #include <QGridLayout>
 #include <QSettings>
 #include <QPushButton>
@@ -12,6 +15,13 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+#ifdef Q_OS_WIN
+    connect(ui->actionWeaknessIndicator, &QAction::triggered, this, [this] {
+        WeaknessInstaller(this).exec();
+    });
+#else
+    ui->menuMods->menuAction()->setVisible(false);
+#endif
     MainWindow::setFixedSize(780,685);
 
     CrownOverlayWidget::CreateMonsterNameList();
