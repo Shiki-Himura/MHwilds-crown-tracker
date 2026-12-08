@@ -1,35 +1,41 @@
 <RCC>
     <qresource prefix="/icons">
+        <file>element-icons/fire.svg</file>
+        <file>element-icons/water.svg</file>
+        <file>element-icons/thunder.svg</file>
+        <file>element-icons/ice.svg</file>
+        <file>element-icons/dragon.svg</file>
         <file>MHWilds_Icons/big_crown.png</file>
-        <file>MHWilds_Icons/monster (0).png</file>
-        <file>MHWilds_Icons/monster (1).png</file>
-        <file>MHWilds_Icons/monster (2).png</file>
-        <file>MHWilds_Icons/monster (3).png</file>
-        <file>MHWilds_Icons/monster (4).png</file>
-        <file>MHWilds_Icons/monster (5).png</file>
-        <file>MHWilds_Icons/monster (6).png</file>
-        <file>MHWilds_Icons/monster (7).png</file>
-        <file>MHWilds_Icons/monster (8).png</file>
-        <file>MHWilds_Icons/monster (9).png</file>
-        <file>MHWilds_Icons/monster (10).png</file>
-        <file>MHWilds_Icons/monster (11).png</file>
-        <file>MHWilds_Icons/monster (12).png</file>
-        <file>MHWilds_Icons/monster (13).png</file>
-        <file>MHWilds_Icons/monster (14).png</file>
-        <file>MHWilds_Icons/monster (15).png</file>
-        <file>MHWilds_Icons/monster (16).png</file>
-        <file>MHWilds_Icons/monster (17).png</file>
-        <file>MHWilds_Icons/monster (18).png</file>
-        <file>MHWilds_Icons/monster (19).png</file>
-        <file>MHWilds_Icons/monster (20).png</file>
-        <file>MHWilds_Icons/monster (21).png</file>
-        <file>MHWilds_Icons/monster (22).png</file>
-        <file>MHWilds_Icons/monster (23).png</file>
-        <file>MHWilds_Icons/monster (24).png</file>
-        <file>MHWilds_Icons/monster (26).png</file>
-        <file>MHWilds_Icons/monster (27).png</file>
-        <file>MHWilds_Icons/monster (28).png</file>
         <file>MHWilds_Icons/small_crown.png</file>
-        <file>MHWilds_Icons/monster (25).png</file>
+        <file>MHWilds_Icons/ajarakan.png</file>
+        <file>MHWilds_Icons/alpha-doshaguma.png</file>
+        <file>MHWilds_Icons/arkveld.png</file>
+        <file>MHWilds_Icons/balahara.png</file>
+        <file>MHWilds_Icons/blangonga.png</file>
+        <file>MHWilds_Icons/chatacabra.png</file>
+        <file>MHWilds_Icons/congalala.png</file>
+        <file>MHWilds_Icons/doshaguma.png</file>
+        <file>MHWilds_Icons/gore-magala.png</file>
+        <file>MHWilds_Icons/gravios.png</file>
+        <file>MHWilds_Icons/guardian-doshaguma.png</file>
+        <file>MHWilds_Icons/guardian-ebony-odogaron.png</file>
+        <file>MHWilds_Icons/guardian-fulgur-anjanath.png</file>
+        <file>MHWilds_Icons/guardian-rathalos.png</file>
+        <file>MHWilds_Icons/gypceros.png</file>
+        <file>MHWilds_Icons/hirabami.png</file>
+        <file>MHWilds_Icons/lagiacrus.png</file>
+        <file>MHWilds_Icons/lala-barina.png</file>
+        <file>MHWilds_Icons/mizutsune.png</file>
+        <file>MHWilds_Icons/nerscylla.png</file>
+        <file>MHWilds_Icons/nu-udra.png</file>
+        <file>MHWilds_Icons/quematrice.png</file>
+        <file>MHWilds_Icons/rathalos.png</file>
+        <file>MHWilds_Icons/rathian.png</file>
+        <file>MHWilds_Icons/rey-dau.png</file>
+        <file>MHWilds_Icons/rompopolo.png</file>
+        <file>MHWilds_Icons/seregios.png</file>
+        <file>MHWilds_Icons/uth-duna.png</file>
+        <file>MHWilds_Icons/xu-wu.png</file>
+        <file>MHWilds_Icons/yian-kut-ku.png</file>
     </qresource>
 </RCC>

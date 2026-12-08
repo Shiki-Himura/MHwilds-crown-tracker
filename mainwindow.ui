@@ -42,7 +42,14 @@
     </property>
     <addaction name="actionAbout"/>
    </widget>
+   <widget class="QMenu" name="menuMods">
+    <property name="title">
+     <string>Mods</string>
+    </property>
+    <addaction name="actionWeaknessIndicator"/>
+   </widget>
    <addaction name="menuOptions"/>
+   <addaction name="menuMods"/>
    <addaction name="menuAbout"/>
   </widget>
   <action name="actionReset_Crowns">
@@ -68,6 +75,11 @@
     <font>
      <pointsize>10</pointsize>
     </font>
+   </property>
+  </action>
+  <action name="actionWeaknessIndicator">
+   <property name="text">
+    <string>WeaknessIndicator</string>
    </property>
   </action>
  </widget>
