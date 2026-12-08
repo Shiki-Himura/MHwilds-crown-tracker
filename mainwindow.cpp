@@ -357,7 +357,7 @@ void MainWindow::on_actionAbout_triggered()
            "Select a monster icon to see known locations, the Hunter Rank for a named hunt, "
            "and a link to its community wiki quest page.\n\n"
            "Crown progress and your light or dark theme preference are saved locally.\n\n"
-           "Feedback on Discord: shiki_himura").arg(QStringLiteral("0.3.5")));
+           "Feedback on Discord: shiki_himura").arg(QStringLiteral("0.3.6")));
 }
 
 MainWindow::~MainWindow()

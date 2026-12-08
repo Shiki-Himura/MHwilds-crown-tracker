@@ -35,7 +35,8 @@ WeaknessInstaller::WeaknessInstaller(QWidget *parent)
     auto *instructions = new QLabel(tr(
         "Close Monster Hunter Wilds before installing. Select the folder containing "
         "MonsterHunterWilds.exe, install REFramework, then download the WeaknessIndicator ZIP "
-        "from Nexus Mods and select it with Install. Nothing is overwritten."), this);
+        "from Nexus Mods and select the ZIP with Install. The installer places any .pak files "
+        "directly in the game's pak_mods folder, keeping their original names. Nothing is overwritten."), this);
     instructions->setWordWrap(true);
     folderLabel->setTextFormat(Qt::PlainText);
     folderLabel->setWordWrap(true);

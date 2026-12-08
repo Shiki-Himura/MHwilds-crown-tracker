@@ -101,17 +101,31 @@ try {
     if ($zip.Entries.Count -gt 2048) { throw 'The ZIP contains too many entries.' }
     $stage = [IO.Directory]::CreateDirectory([IO.Path]::Combine([IO.Path]::GetTempPath(), [guid]::NewGuid().ToString()))
     $files = [Collections.Generic.Dictionary[string,object]]::new([StringComparer]::OrdinalIgnoreCase)
+    $prefix = $root.TrimEnd('\') + '\'
     $total = 0L
+    $hasModPayload = $false
     foreach ($entry in $zip.Entries) {
         $name = Get-SafeEntryName $entry
         if ($null -eq $name -or ($step -eq '1' -and $name -ine 'dinput8.dll')) { continue }
         if ($step -eq '2' -and $name -in ('dinput8.dll', 'MonsterHunterWilds.exe')) {
             throw "The mod ZIP contains an unexpected game or REFramework file: $name"
         }
-        $target = [IO.Path]::GetFullPath([IO.Path]::Combine($root, $name))
-        $prefix = $root.TrimEnd('\') + '\'
-        if (-not $target.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase) -or $files.ContainsKey($target)) {
-            throw "Unsafe or duplicate archive path: $name"
+        $destination = $name
+        if ($step -eq '2') {
+            $isPak = $name.EndsWith('.pak', [StringComparison]::OrdinalIgnoreCase)
+            if ($isPak) {
+                $destination = [IO.Path]::Combine('pak_mods', [IO.Path]::GetFileName($name))
+            }
+            if ($entry.Length -gt 0 -and ($isPak -or ($name -like 'reframework/autorun/*.lua'))) {
+                $hasModPayload = $true
+            }
+        }
+        $target = [IO.Path]::GetFullPath([IO.Path]::Combine($root, $destination))
+        if (-not $target.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) {
+            throw "Unsafe archive path: $name"
+        }
+        if ($files.ContainsKey($target)) {
+            throw "ZIP contains a duplicate archive path after mapping '$name' to '$destination'."
         }
         $total += $entry.Length
         if ($total -gt $limit) { throw 'The unpacked ZIP exceeds 128 MiB.' }
@@ -131,6 +145,9 @@ try {
             } finally { $output.Dispose() }
         } finally { $inputStream.Dispose() }
         $files.Add($target, @{ Target = $target; Staged = $staged; Hash = (Get-FileHash -LiteralPath $staged).Hash })
+    }
+    if ($step -eq '2' -and -not $hasModPayload) {
+        throw 'The WeaknessIndicator ZIP does not contain a non-empty .pak or a Lua script under reframework/autorun.'
     }
     if ($files.Count -eq 0 -or $total -eq 0) { throw 'The ZIP does not contain the files needed for this step.' }
     if ($step -eq '1' -and -not (Test-Framework ($files[$framework].Staged))) {

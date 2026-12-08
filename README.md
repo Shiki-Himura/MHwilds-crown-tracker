@@ -68,9 +68,18 @@ and [REFramework](https://github.com/praydog/REFramework).
    accept download credentials.
 5. Select **Finish** once REFramework and the copied files have been verified.
 
-The installer preserves the ZIP's relative paths and never overwrites existing
-files; differing files are reported as conflicts. Verification is a file check,
-not an in-game compatibility test. The installer does not launch the game.
+For PAK-based downloads, the installer creates or reuses `pak_mods` in the game
+folder and puts every `.pak` file directly inside it, keeping its original name
+even if the ZIP nests it. Other files keep their relative paths. A ZIP without
+a non-empty PAK or a Lua script under `reframework/autorun` is rejected.
+
+For manual PAK installation, install REFramework, create `pak_mods` next to
+`MonsterHunterWilds.exe`, and extract the `.pak` files directly into that folder.
+Keep their original names; do not put the PAKs beside the executable.
+
+The installer never overwrites existing files; differing files are reported as
+conflicts. Verification is a file check, not an in-game compatibility test.
+The installer does not launch the game.
 
 ## Building and packaging
 
