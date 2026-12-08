@@ -1,74 +1,123 @@
-# MonsterHunterCrownTracker
+# Monster Hunter Crown Tracker
 
-Track small and large crowns for Monster Hunter Wilds. Crown progress is stored locally.
-Select a crown button on a monster card to switch it between **Needed** and **Owned**.
+A Qt desktop tracker for small and large crowns in **Monster Hunter Wilds**. Crown
+progress is stored locally.
+
+## Features
+
+- Mark crowns as **Needed** or **Owned** on each monster card. Gold indicators
+  beside the monster's name show owned crowns.
+- Search by monster name or select **Still needed** to filter the roster.
+- Select a monster's icon to open its details, including known locations, a
+  named hunt and its minimum Hunter Rank. Select the hunt name to open its
+  community Wilds Wiki quest page. Click outside the card or press **Esc** to
+  dismiss it.
+- See the highest normal elemental hitzone values on the monster icon, including
+  ties. Hover over a badge to read its name.
+- Switch between the muted sage and dark woodland themes with **Dark mode**.
+  The tracker remembers your choice.
+
 Alpha Doshaguma tracks only the large gold crown, which is guaranteed in the
 [story hunt](https://www.powerpyx.com/monster-hunter-wilds-trophy-guide-roadmap/).
-Regular Doshaguma still tracks both sizes.
-The small and large crown indicators beside each monster's name are gold when owned.
-Search by monster name or switch to **Still needed** to see monsters missing either crown.
-Select a monster's icon to slide its details card up from the bottom of the tracker,
-with a larger icon centered above the monster's name.
-Click outside the card or press **Esc** to dismiss it. The card lists known locations
-and the minimum Hunter Rank for a named hunt. Select the hunt name to open its
-community Wilds Wiki quest page in your default browser. That rank is not a universal free-roam
-unlock or a guarantee of a crown; story progress can still be required. Title-update
-unlock prerequisites are shown separately from the quest rank. See the Wilds Wiki's
+Regular Doshaguma tracks both sizes. Flora and fauna requirements remain a
+placeholder.
+
+### About the monster data
+
+The rank shown is for the named hunt, not a universal free-roam unlock or a
+guarantee of a crown; story progress can still be required. Title-update unlock
+prerequisites are shown separately. See the Wilds Wiki's
 [assignments](https://monsterhunterwilds.wiki.fextralife.com/Assignments),
-[optional quests](https://monsterhunterwilds.wiki.fextralife.com/Optional_Quests), and
-[patch notes](https://monsterhunterwilds.wiki.fextralife.com/Patch_Notes).
-Element badges on the lower-right of the monster icon show the highest normal
-elemental hitzone values, including ties. Hover over a badge to read its name.
-The values were cross-checked against the
+[optional quests](https://monsterhunterwilds.wiki.fextralife.com/Optional_Quests),
+and [patch notes](https://monsterhunterwilds.wiki.fextralife.com/Patch_Notes).
+
+Element values were cross-checked against the
 [Wilds Wiki](https://monsterhunterwilds.wiki.fextralife.com/Large_Monsters) and
-[Kiranico](https://mhwilds.kiranico.com/data/monsters). These are best-case body-part
-values, not whole-monster rankings; for example, Dragon's peak is on Gore Magala's
-antenna and Guardian Doshaguma's forelegs. Arkveld uses its charged-chain hitzone,
-and Alpha Doshaguma uses Doshaguma's species data. Flora and fauna requirements
-remain a placeholder.
+[Kiranico](https://mhwilds.kiranico.com/data/monsters). They are best-case
+body-part values, not whole-monster rankings. For example, Dragon's peak is on
+Gore Magala's antenna and Guardian Doshaguma's forelegs. Arkveld uses its
+charged-chain hitzone, and Alpha Doshaguma uses Doshaguma's species data.
 
 Rimechain Peak is a quest area, not a crown-farming location in the tracker.
 Its confirmed hunts are [Jin Dahaad](https://monsterhunterwilds.wiki.fextralife.com/The_Rimechain_Trial),
 which [does not award size crowns](https://www.powerpyx.com/monster-hunter-wilds-all-monsters/),
 and [Omega Planetes](https://monsterhunterwilds.wiki.fextralife.com/Planetes_Protocol_(Savage)),
-for which no size crowns were verified. The Nerscylla in the Omega fight is a clone,
-not a normal Nerscylla hunt.
-Use **Dark mode** in the header to switch between the muted sage theme and the dark woodland
-theme. The tracker remembers your choice.
-Monster icons in `MHWilds_Icons` are named after their stable roster IDs, such as
-`guardian-doshaguma.png`.
+for which no size crowns were verified. The Nerscylla in the Omega fight is a
+clone, not a normal Nerscylla hunt.
 
-On first launch after updating, the tracker imports crowns stored by older versions. If an old
-position could refer to two different monsters, choose the correct monster for each crown or
-leave it unassigned. The original entries are retained in the `legacyCrownBackup` settings group.
-Reset Crowns clears current progress without reimporting that backup.
+### Progress migration
 
-## WeaknessIndicator (Windows)
+On the first launch after updating, the tracker imports crowns stored by older
+versions. If an old position could refer to two different monsters, choose the
+correct monster for each crown or leave it unassigned. The original entries are
+retained in the `legacyCrownBackup` settings group. **Reset Crowns** clears
+current progress without reimporting that backup.
 
-Close Monster Hunter Wilds and open **Mods → WeaknessIndicator** in the Qt tracker. Use **Browse** to choose the folder containing `MonsterHunterWilds.exe`. Click **Install REFramework** to check for an existing copy or download the official Wilds release.
+## WeaknessIndicator installer (Windows)
 
-Use **Open Nexus Mods** to download the WeaknessIndicator ZIP through your browser, then select it with **Install**. The installer does not sign in to Nexus or accept download credentials. It extracts into the selected game folder, preserving the ZIP's relative paths. Existing files are never overwritten; a file that differs from the archive is reported as a conflict.
+The tracker can install the separately downloaded
+[WeaknessIndicator mod](https://www.nexusmods.com/monsterhunterwilds/mods/367)
+and [REFramework](https://github.com/praydog/REFramework).
 
-**Finish** is enabled only after the installer verifies REFramework and checks the copied files against the selected ZIP. This is a file check, not an in-game compatibility test. The installer does not launch the game.
+1. Close Monster Hunter Wilds and open **Mods → WeaknessIndicator** in the tracker.
+2. Select **Browse** and choose the folder containing `MonsterHunterWilds.exe`.
+3. Select **Install REFramework** to check for an existing copy or download the
+   official Wilds release.
+4. Select **Open Nexus Mods**, download the WeaknessIndicator ZIP in your browser,
+   then select it with **Install**. The installer does not sign in to Nexus or
+   accept download credentials.
+5. Select **Finish** once REFramework and the copied files have been verified.
 
-## Extending the tracker
+The installer preserves the ZIP's relative paths and never overwrites existing
+files; differing files are reported as conflicts. Verification is a file check,
+not an in-game compatibility test. The installer does not launch the game.
 
-See [TODO.md](TODO.md) for actionable work and [IDEAS.md](IDEAS.md) for potential features.
+## Building and packaging
+
+Build `MonsterHunterCrownTracker.pro` with Qt Creator using a Qt kit with
+Widgets and C++17 support. On Windows, the installer also uses Qt Network.
+
+To package a Windows build, run `deploy.bat` after building in Qt Creator. It
+packages the newest tracker executable under `build` without rebuilding it.
+Open `MonsterHunterCrownTracker.exe` from the new
+`dist\MonsterHunterCrownTracker-portable-*` folder, and keep the entire folder
+together when moving it. Crown progress remains in your Windows user settings,
+not in the portable folder.
+
+For a custom build location, run:
+
+```bat
+deploy.bat "<built executable>" "<Qt kit bin directory>"
+```
+
+## Contributing
+
+See [TODO.md](TODO.md) for actionable work and [IDEAS.md](IDEAS.md) for
+potential features.
 
 - Update the version in the About dialog (`MainWindow::on_actionAbout_triggered`
   in `mainwindow.cpp`) with each app change. Use a patch bump for small updates.
 - Add a monster to `roster` in `crownprogress.cpp` with its locations, hunt rank,
-  quest name, best elements, and any prerequisite or crown-size exception. Keep existing IDs
-  stable because saved progress and icon paths use them. Do not edit the frozen
-  legacy slot mapping when changing the roster.
+  quest name, best elements, and any prerequisite or crown-size exception. Keep
+  existing IDs stable because saved progress and icon paths use them. Do not edit
+  the frozen legacy slot mapping when changing the roster.
 - Add `<id>.png` under `MHWilds_Icons` and register it in `MHWildsIcons.qrc`.
   The app and QtTest runner share this manifest through `tracker.pri`.
 - Add detail fields in `monsterdetailssheet.cpp` and theme rules in
   `dashboardtheme.cpp`. `MainWindow` coordinates the dashboard and filters.
 
-To package a Windows build, build the app in Qt Creator and run `deploy.bat`.
-It packages the newest tracker executable under `build` without rebuilding it.
-Open `MonsterHunterCrownTracker.exe` from the new `dist\MonsterHunterCrownTracker-portable-*`
-folder, and keep that entire folder together when moving it. Crown progress is
-still saved in your Windows user settings, not in the portable folder.
-For a custom build location, run `deploy.bat "<built executable>" "<Qt kit bin directory>"`.
+## Credits
+
+- **WeaknessIndicator** is by **celuloid**. Download it from its
+  [Nexus Mods page](https://www.nexusmods.com/monsterhunterwilds/mods/367).
+- **REFramework** is by [praydog and contributors](https://github.com/praydog/REFramework)
+  and is distributed under its own [MIT license](https://github.com/praydog/REFramework/blob/master/LICENSE).
+- Monster Hunter Wilds and its associated artwork are the property of Capcom.
+  Monster data references are linked above.
+
+## License
+
+The tracker's original code and documentation are available under the
+[MIT License](LICENSE). Third-party mods, frameworks, artwork, and other
+assets remain subject to their respective owners' rights and license terms;
+the tracker license does not grant rights to them.
