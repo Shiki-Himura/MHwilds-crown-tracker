@@ -75,7 +75,7 @@ folder and puts every `.pak` file directly inside it, keeping its original name
 even if the ZIP nests it. Other files keep their relative paths. A ZIP without
 a non-empty PAK or a Lua script under `reframework/autorun` is rejected.
 
-For manual PAK installation, install REFramework, create `pak_mods` next to
+For **manual** PAK installation, install REFramework, create `pak_mods` next to
 `MonsterHunterWilds.exe`, and extract the `.pak` files directly into that folder.
 Keep their original names; do not put the PAKs beside the executable.
 
