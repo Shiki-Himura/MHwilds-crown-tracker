@@ -62,11 +62,12 @@ The tracker can install the separately downloaded
 and [REFramework](https://github.com/praydog/REFramework).
 
 1. Close Monster Hunter Wilds and open **Mods → WeaknessIndicator** in the tracker.
-2. Select **Browse** and choose the folder containing `MonsterHunterWilds.exe`.
-3. Select **Install REFramework** to check for an existing copy or download the
-   official Wilds release.
-4. Select **Open Nexus Mods**, download the WeaknessIndicator ZIP in your browser,
-   then select it with **Install**. The installer does not sign in to Nexus or
+2. Select **Select game folder** and choose the folder containing `MonsterHunterWilds.exe`.
+3. Select **Open Nexus Mods**, download the WeaknessIndicator ZIP in your browser,
+   then select it with **Select mod archive** (ZIP or RAR). RAR extraction requires
+   7-Zip or WinRAR to be installed. The installer checks for REFramework,
+   downloads and installs the official Wilds release if missing, then installs
+   the mod into the selected game folder. The installer does not sign in to Nexus or
    accept download credentials.
 5. Select **Finish** once REFramework and the copied files have been verified.
 

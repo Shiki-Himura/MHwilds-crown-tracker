@@ -2,8 +2,8 @@
 #define WEAKNESSINSTALLER_H
 
 #include <QDialog>
+#include <QFile>
 #include <QNetworkAccessManager>
-#include <QTemporaryFile>
 
 class QLabel;
 class QProgressBar;
@@ -18,9 +18,10 @@ public:
     void reject() override;
 
 private:
-    enum class Step { CheckFramework, InstallFramework, InstallMod };
+    enum class Step { CheckFramework, InstallFramework, InstallMod, PreviewMod };
 
-    void browse();
+    void browseGameFolder();
+    void checkFrameworkThenInstallMod(const QString &archive);
     void downloadFramework();
     void chooseMod();
     void runWorker(Step step, const QString &archive = {});
@@ -30,14 +31,19 @@ private:
     QLabel *folderLabel;
     QLabel *status;
     QPushButton *browseButton;
-    QPushButton *frameworkButton;
     QPushButton *nexusButton;
     QPushButton *installButton;
     QPushButton *finishButton;
     QProgressBar *progress;
     QNetworkAccessManager network;
-    QTemporaryFile download;
+    QString frameworkArchivePath;
+    QString helperScriptPath;
+    QFile frameworkDownload;
+    qint64 frameworkBytesWritten = 0;
     QString gameFolder;
+    QString modFolder;
+    QString pendingModArchive;
+    bool frameworkChecked = false;
     bool busy = false;
     bool frameworkReady = false;
     bool verified = false;

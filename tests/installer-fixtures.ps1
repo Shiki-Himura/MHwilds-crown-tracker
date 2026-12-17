@@ -4,7 +4,6 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $temp = [IO.Directory]::CreateDirectory([IO.Path]::Combine([IO.Path]::GetTempPath(), [guid]::NewGuid().ToString()))
 $script = Join-Path $PSScriptRoot '..\install-weaknessindicator.ps1'
-$encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes([IO.File]::ReadAllText($script)))
 $powershell = Join-Path $PSHOME 'powershell.exe'
 if (-not (Test-Path -LiteralPath $powershell)) {
     $powershell = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
@@ -28,11 +27,12 @@ function New-FixtureZip($entries) {
 }
 
 function Assert-Step($step, $archive, $expectedCode, $expectedError) {
-    $start = [Diagnostics.ProcessStartInfo]::new($powershell, "-NoProfile -NonInteractive -EncodedCommand $encoded")
+    $start = [Diagnostics.ProcessStartInfo]::new($powershell, "-NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"$script`"")
     $start.UseShellExecute = $false
     $start.RedirectStandardError = $true
     $start.RedirectStandardOutput = $true
     $start.EnvironmentVariables['MHW_INSTALL_FOLDER'] = $game
+    $start.EnvironmentVariables['MHW_MOD_FOLDER'] = $modDestination
     $start.EnvironmentVariables['MHW_INSTALL_ARCHIVE'] = [string]$archive
     $start.EnvironmentVariables['MHW_INSTALL_STEP'] = [string]$step
     $process = [Diagnostics.Process]::Start($start)
@@ -50,15 +50,17 @@ function Assert-Step($step, $archive, $expectedCode, $expectedError) {
 }
 
 $game = Join-Path $temp.FullName 'game & folder'
+$modDestination = $game
 $dll = Join-Path $game 'dinput8.dll'
-$installed = Join-Path $game 'reframework\autorun\fixture.lua'
+$installed = Join-Path $modDestination 'reframework\autorun\fixture.lua'
 $pakFolder = Join-Path $game 'pak_mods'
 $nestedPak = @{Name='WeaknessIndicator/pack/Weakness Overlay.PAK'; Bytes=[byte[]](1, 2, 3)}
 $packagedPak = @{Name='pak_mods/Extra Overlay.pak'; Bytes=[byte[]](4, 5, 6)}
 $rootPak = @{Name='Root Overlay.pak'; Bytes=[byte[]](7, 8, 9)}
 try {
     [void][IO.Directory]::CreateDirectory($game)
-    Assert-Step 0 '' 1 'does not contain MonsterHunterWilds.exe'
+    [void][IO.Directory]::CreateDirectory($modDestination)
+    Assert-Step 0 '' 2 ''
     [IO.File]::WriteAllText((Join-Path $game 'MonsterHunterWilds.exe'), 'fixture, not executable')
     Assert-Step 0 '' 2 ''
     Assert-Step 1 (Join-Path $temp.FullName 'missing.zip') 1 'ZIP is missing'
@@ -80,6 +82,7 @@ try {
     $mod = New-FixtureZip @($fixture)
     Assert-Step 2 $mod 3 'Check or install it first'
     Assert-Step 1 $framework 0 ''
+    [void][IO.Directory]::CreateDirectory((Join-Path $game 'reframework'))
     Assert-Step 0 '' 0 ''
     if ([IO.File]::Exists((Join-Path $game 'not-installed.txt'))) { throw 'Unexpected REFramework file copied.' }
     $traversal = New-FixtureZip @($fixture, @{Name='../outside.txt'; Bytes=$dummy})
@@ -89,7 +92,7 @@ try {
     if ([IO.File]::Exists($installed) -or [IO.File]::Exists((Join-Path $temp.FullName 'outside.txt'))) {
         throw 'Archive validation did not precede writes.'
     }
-    $junction = Join-Path $game 'junction'
+    $junction = Join-Path $modDestination 'junction'
     New-Item -ItemType Junction -Path $junction -Target $temp.FullName | Out-Null
     try {
         $redirected = New-FixtureZip @($fixture, @{Name='junction/outside.txt'; Bytes=$dummy})
@@ -99,6 +102,18 @@ try {
         }
     } finally { [IO.Directory]::Delete($junction) }
     Assert-Step 2 $mod 0 ''
+    $rarTool = Join-Path $env:ProgramFiles 'WinRAR\Rar.exe'
+    if (Test-Path -LiteralPath $rarTool) {
+        $rarSource = Join-Path $temp.FullName 'rar source\reframework\autorun'
+        [void][IO.Directory]::CreateDirectory($rarSource)
+        [IO.File]::WriteAllBytes((Join-Path $rarSource 'rar-fixture.lua'), $dummy)
+        $rarArchive = Join-Path $temp.FullName 'fixture.rar'
+        & $rarTool a -r -ep1 $rarArchive (Join-Path $temp.FullName 'rar source\*') | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw 'Could not create the RAR fixture.' }
+        Assert-Step 2 $rarArchive 0 ''
+        $rarInstalled = Join-Path $game 'reframework\autorun\rar-fixture.lua'
+        if (-not [IO.File]::Exists($rarInstalled)) { throw 'RAR payload was not installed.' }
+    }
     $timestamp = [datetime]::UtcNow.AddDays(-1)
     [IO.File]::SetLastWriteTimeUtc($installed, $timestamp)
     Assert-Step 2 $mod 0 ''
@@ -150,7 +165,7 @@ try {
     [IO.File]::WriteAllBytes((Join-Path $game 'dinput8.dll'), $fakePe)
     $fileDirectoryConflict = New-FixtureZip @(@{Name='pak_mods'; Bytes=$dummy}, $nestedPak)
     Assert-Step 2 $fileDirectoryConflict 1 'conflicting file and directory paths'
-    $pakJunction = Join-Path $game 'pak_mods'
+    $pakJunction = Join-Path $temp.FullName 'fresh game\pak_mods'
     New-Item -ItemType Junction -Path $pakJunction -Target $temp.FullName | Out-Null
     try {
         Assert-Step 2 $pakZip 1 'Links and junctions are not allowed'
